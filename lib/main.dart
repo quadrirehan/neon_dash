@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:neon_dash/services/feedback_service.dart';
 import 'services/ad_service.dart';
 import 'services/storage_service.dart';
 import 'ui/game_screen.dart';
@@ -14,6 +15,8 @@ Future<void> main() async {
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
 
   await StorageService.instance.init();
+  await AdService.instance.initialize();
+  await FeedbackService.instance.init();
   await AdService.instance.initialize();
 
   runApp(const NeonDashApp());

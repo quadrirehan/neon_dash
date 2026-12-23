@@ -1,5 +1,6 @@
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
+import 'package:neon_dash/services/feedback_service.dart';
 import '../game/neon_dash_game.dart';
 import '../services/ad_service.dart';
 import '../services/storage_service.dart';
@@ -111,6 +112,7 @@ class _GameScreenState extends State<GameScreen> {
     if (storage.isSkinUnlocked(skin.id)) {
       await storage.selectSkin(skin.id);
       _game.setSkinColor(skin.color);
+      FeedbackService.instance.playRevive();
       setState(() {});
       return;
     }
@@ -127,6 +129,7 @@ class _GameScreenState extends State<GameScreen> {
     await storage.unlockSkin(skin.id);
     await storage.selectSkin(skin.id);
     _game.setSkinColor(skin.color);
+    FeedbackService.instance.playRevive();
     setState(() {});
   }
 
@@ -628,7 +631,36 @@ class _GameScreenState extends State<GameScreen> {
                   letterSpacing: 2,
                 ),
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: 8),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ValueListenableBuilder<bool>(
+                    valueListenable: FeedbackService.instance.soundEnabled,
+                    builder: (_, on, __) => IconButton(
+                      onPressed: FeedbackService.instance.toggleSound,
+                      icon: Icon(
+                        on ? Icons.volume_up : Icons.volume_off,
+                        color: on ? const Color(0xFF00E5FF) : Colors.white54,
+                        size: 45,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  ValueListenableBuilder<bool>(
+                    valueListenable: FeedbackService.instance.hapticsEnabled,
+                    builder: (_, on, __) => IconButton(
+                      onPressed: FeedbackService.instance.toggleHaptics,
+                      icon: Icon(
+                        on ? Icons.vibration : Icons.mobile_off,
+                        color: on ? const Color(0xFF00E5FF) : Colors.white54,
+                        size: 40,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
@@ -642,7 +674,7 @@ class _GameScreenState extends State<GameScreen> {
                       style: TextStyle(fontWeight: FontWeight.w900)),
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 20),
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton(

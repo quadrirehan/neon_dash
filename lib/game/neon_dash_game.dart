@@ -3,6 +3,7 @@ import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
+import 'package:neon_dash/services/feedback_service.dart';
 
 enum GameStatus { menu, playing, paused, gameOver }
 
@@ -86,10 +87,12 @@ class NeonDashGame extends FlameGame with TapCallbacks, HorizontalDragDetector {
     _coins.clear();
     _particles.clear();
     _repositionPlayer(snap: true);
+    FeedbackService.instance.playRevive();
     onStateChanged();
   }
 
   void revivePlayer() {
+    FeedbackService.instance.playRevive();
     if (reviveUsedThisRun) return;
     reviveUsedThisRun = true;
     status = GameStatus.playing;
@@ -105,6 +108,7 @@ class NeonDashGame extends FlameGame with TapCallbacks, HorizontalDragDetector {
     if (_playerLane > 0) {
       _playerLane--;
       _targetX = _laneCenterX(_playerLane);
+      FeedbackService.instance.playSwitch();
     }
   }
 
@@ -113,6 +117,7 @@ class NeonDashGame extends FlameGame with TapCallbacks, HorizontalDragDetector {
     if (_playerLane < laneCount - 1) {
       _playerLane++;
       _targetX = _laneCenterX(_playerLane);
+      FeedbackService.instance.playSwitch();
     }
   }
 
@@ -243,6 +248,7 @@ class NeonDashGame extends FlameGame with TapCallbacks, HorizontalDragDetector {
       final pickDist = _playerRadius + c.radius + 8;
       if (dx * dx + dy * dy <= pickDist * pickDist) {
         coinsThisRun += 1;
+        FeedbackService.instance.playCoin();
         score += 3;
         _spawnBurst(c.x, c.y, const Color(0xFFFFD54F), count: 10);
         _coins.removeAt(i);
@@ -296,6 +302,7 @@ class NeonDashGame extends FlameGame with TapCallbacks, HorizontalDragDetector {
   }
 
   void _triggerGameOver() {
+    FeedbackService.instance.playCrash();
     status = GameStatus.gameOver;
     _spawnBurst(_playerX, _playerY, const Color(0xFFFF2A85), count: 28);
     _spawnBurst(_playerX, _playerY, _skinColor, count: 16);
