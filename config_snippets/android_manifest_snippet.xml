@@ -1,0 +1,5 @@
+<!-- Add inside <application> in android/app/src/main/AndroidManifest.xml -->
+<!-- Official Google AdMob Sample App ID (replace with your live App ID before release) -->
+<meta-data
+    android:name="com.google.android.gms.ads.APPLICATION_ID"
+    android:value="ca-app-pub-3940256099942544~3347511713"/>

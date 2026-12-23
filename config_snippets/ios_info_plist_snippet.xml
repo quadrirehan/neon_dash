@@ -1,0 +1,8 @@
+<!-- Add inside the root <dict> in ios/Runner/Info.plist -->
+<!-- Official Google AdMob Sample App ID (replace with your live App ID before release) -->
+<key>GADApplicationIdentifier</key>
+<string>ca-app-pub-3940256099942544~1458002511</string>
+
+<!-- Required if you request App Tracking Transparency (ATT) on iOS 14+ -->
+<key>NSUserTrackingUsageDescription</key>
+<string>This identifier will be used to deliver personalized ads to you.</string>
